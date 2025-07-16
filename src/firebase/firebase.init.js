@@ -1,12 +1,14 @@
 import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCAm5O3RLlhGAAGZHpEeQQ7dxYTxTrlJbg",
-  authDomain: "topic-tower.firebaseapp.com",
-  projectId: "topic-tower",
-  storageBucket: "topic-tower.firebasestorage.app",
-  messagingSenderId: "221354184186",
-  appId: "1:221354184186:web:cd7420d3994bfe53432843",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
-export const app = initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
