@@ -1,10 +1,11 @@
 import React from "react";
 import { Outlet } from "react-router";
+import Navbar from "../pages/Home/Navbar/Navbar";
 
 const RootLayout = () => {
   return (
     <div>
-      <h1>Header</h1>
+      <Navbar></Navbar>
       <main className="">
         <Outlet></Outlet>
       </main>
