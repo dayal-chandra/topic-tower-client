@@ -1,19 +1,40 @@
-import { Outlet, NavLink } from "react-router";
+import { useState } from "react";
+import { Outlet, NavLink, Link } from "react-router";
 import LogoIcon from "../shared/LogoIcon/LogoIcon";
+import { IoClose, IoMenu } from "react-icons/io5";
 
 const DashboardLayout = () => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen  md:h-screen flex flex-col md:flex-row">
+      {/* Mobile Top Bar */}
+      <div className="md:hidden flex items-center justify-between p-4 shadow bg-white">
+        <LogoIcon />
+        <button
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          className="text-gray-700"
+        >
+          {isSidebarOpen ? <IoClose size={28} /> : <IoMenu size={28} />}
+        </button>
+      </div>
+
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-100 p-6 shadow-md">
-        <LogoIcon></LogoIcon>
-        <h2 className="text-xl font-bold mt-6">Dashboard</h2>
+      <aside
+        className={`bg-gray-200 text-black p-6 shadow-md w-64 transform transition-transform duration-300 
+        md:translate-x-0 md:static absolute z-50 h-full top-0 left-0 
+        ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        <LogoIcon />
+        <h2 className="text-xl font-bold mt-6 mb-4">Dashboard</h2>
         <nav className="flex flex-col gap-2">
+          <Link to="/">Home</Link>
           <NavLink
             to="/dashboard/my-profile"
             className={({ isActive }) =>
               isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
             }
+            onClick={() => setIsSidebarOpen(false)}
           >
             My Profile
           </NavLink>
@@ -22,6 +43,7 @@ const DashboardLayout = () => {
             className={({ isActive }) =>
               isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
             }
+            onClick={() => setIsSidebarOpen(false)}
           >
             Add Post
           </NavLink>
@@ -30,6 +52,7 @@ const DashboardLayout = () => {
             className={({ isActive }) =>
               isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
             }
+            onClick={() => setIsSidebarOpen(false)}
           >
             My Posts
           </NavLink>
@@ -37,7 +60,7 @@ const DashboardLayout = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-8 bg-white">
+      <main className="flex-1 p-4 md:p-8 bg-white">
         <Outlet />
       </main>
     </div>

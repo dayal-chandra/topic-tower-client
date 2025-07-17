@@ -3,7 +3,7 @@ import { FaCrown } from "react-icons/fa";
 
 const Membership = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className=" flex items-center justify-center px-4 py-16">
       <div className="max-w-md w-full bg-gradient-to-r from-blue-100 to-green-100 p-8 rounded-2xl shadow-xl border space-y-6">
         <div className="text-center">
           <FaCrown className="text-yellow-500 text-5xl mx-auto mb-2" />
