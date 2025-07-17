@@ -40,7 +40,7 @@ const MyProfile = () => {
         />
         <div>
           <h2 className="text-2xl font-bold">{user.displayName}</h2>
-          <p className="text-gray-600">{user.email}</p>
+          <p>{user.email}</p>
 
           <div className="mt-2 flex gap-3">
             <span className="inline-block bg-amber-400 text-white px-3 py-1 rounded-full text-sm">

@@ -7,9 +7,9 @@ const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen  md:h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen  md:h-screen flex flex-col md:flex-row overflow-hidden">
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between p-4 shadow bg-white">
+      <div className="md:hidden flex items-center justify-between p-4 shadow  bg-gradient-to-r from-green-100 to-blue-100 text-black">
         <LogoIcon />
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -60,7 +60,7 @@ const DashboardLayout = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-4 md:p-8 bg-white">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-screen">
         <Outlet />
       </main>
     </div>

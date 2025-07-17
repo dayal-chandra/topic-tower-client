@@ -8,6 +8,8 @@ import Membership from "../pages/Membership/Membership";
 import DashboardLayout from "../Layout/DashboardLayout";
 import PrivateRoute from "../privateroute/PrivateRoute";
 import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
+import AddPost from "../pages/Dashboard/AddPost/AddPost";
+import MyPosts from "../pages/Dashboard/MyPosts/MyPosts";
 
 export const router = createBrowserRouter([
   {
@@ -56,11 +58,19 @@ export const router = createBrowserRouter([
       },
       {
         path: "add-post",
-        element: <h1>Add Post</h1>,
+        element: (
+          <PrivateRoute>
+            <AddPost></AddPost>
+          </PrivateRoute>
+        ),
       },
       {
         path: "my-posts",
-        element: <h1>My Post</h1>,
+        element: (
+          <PrivateRoute>
+            <MyPosts></MyPosts>
+          </PrivateRoute>
+        ),
       },
     ],
   },
