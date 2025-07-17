@@ -42,8 +42,8 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div className="shadow-md">
-      <nav className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <div className="shadow-md fixed w-full top-0 z-50">
+      <nav className="max-w-7xl mx-auto py-3 flex justify-between items-center">
         <LogoIcon />
 
         <div className="hidden md:flex items-center gap-4">

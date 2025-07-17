@@ -6,7 +6,6 @@ const Footer = () => {
   return (
     <footer className="bg-gray-900 text-gray-300 py-10 px-5">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Logo and Description */}
         <div>
           <LogoIcon></LogoIcon>
           <p className="mt-2 text-sm">
@@ -15,7 +14,6 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Useful Links */}
         <div>
           <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
           <ul className="space-y-2 text-sm">
@@ -37,12 +35,11 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Social Icons */}
         <div>
-          <h3 className="text-lg font-semibold text-white mb-4">Follow Me</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">Follow</h3>
           <div className="flex gap-4">
             <a
-              href="https://github.com/dayalchandra" // change to your GitHub
+              href="https://github.com/"
               target="_blank"
               rel="noreferrer"
               className="hover:text-white text-xl"
@@ -50,7 +47,7 @@ const Footer = () => {
               <FaGithub />
             </a>
             <a
-              href="https://linkedin.com/in/dayalchandra" // change to your LinkedIn
+              href="https://linkedin.com/in/"
               target="_blank"
               rel="noreferrer"
               className="hover:text-white text-xl"
@@ -58,7 +55,7 @@ const Footer = () => {
               <FaLinkedinIn />
             </a>
             <a
-              href="https://facebook.com/dayal.chandra" // change to your Facebook
+              href="https://facebook.com/"
               target="_blank"
               rel="noreferrer"
               className="hover:text-white text-xl"
@@ -66,7 +63,7 @@ const Footer = () => {
               <FaFacebookF />
             </a>
             <a
-              href="https://twitter.com/dayalchandra" // optional
+              href="https://twitter.com/"
               target="_blank"
               rel="noreferrer"
               className="hover:text-white text-xl"
@@ -77,7 +74,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Section */}
       <div className="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
         © {new Date().getFullYear()} TopicTower. All rights reserved.
       </div>

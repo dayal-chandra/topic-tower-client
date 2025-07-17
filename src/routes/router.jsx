@@ -4,6 +4,7 @@ import Home from "../pages/Home/Home/Home";
 import Login from "../pages/Authentication/Login/Login";
 import AuthLayout from "../Layout/AuthLayout";
 import Register from "../pages/Authentication/Register/Register";
+import Membership from "../pages/Membership/Membership";
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ export const router = createBrowserRouter([
       {
         path: "/",
         Component: Home,
+      },
+      {
+        path: "/membership",
+        Component: Membership,
       },
     ],
   },
