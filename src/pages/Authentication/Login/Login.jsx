@@ -1,14 +1,13 @@
 import { useForm } from "react-hook-form";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useNavigate } from "react-router";
-import {
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 import { useState } from "react";
 import { auth } from "../../../firebase/firebase.init";
+import SocialLogin from "../SocialLogin/SocialLogin";
+import Swal from "sweetalert2";
+import useAuth from "../../../hooks/useAuth";
 
 const Login = () => {
   const {
@@ -16,33 +15,42 @@ const Login = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const { signIn } = useAuth();
 
   const [authError, setAuthError] = useState("");
   const navigate = useNavigate();
 
   const onSubmit = async ({ email, password }) => {
     setAuthError("");
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      navigate("/");
-    } catch (err) {
-      setAuthError("Invalid email or password.");
-    }
-  };
 
-  const handleGoogleLogin = async () => {
-    const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      await signIn(email, password);
+
+      Swal.fire({
+        position: "center",
+        icon: "success",
+        title: "Login successful!",
+        showConfirmButton: false,
+        timer: 1200,
+      });
+
       navigate("/");
     } catch (err) {
-      setAuthError("Google login failed.");
+      setAuthError(err.message || "Invalid email or password.");
+
+      Swal.fire({
+        position: "center",
+        icon: "error",
+        title: err.message || "Invalid email or password.",
+        showConfirmButton: false,
+        timer: 1500,
+      });
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white shadow-md rounded-lg p-8 space-y-6">
+    <div className=" flex items-center justify-center mt-10">
+      <div className="max-w-md w-full bg-white border shadow-md rounded-lg p-8 space-y-6">
         <div className="space-y-2">
           <h2 className="text-2xl font-bold text-center text-gray-800">
             Welcome Back
@@ -113,15 +121,7 @@ const Login = () => {
           <div className="w-full border-t border-gray-200"></div>
         </div>
 
-        <button
-          onClick={handleGoogleLogin}
-          className="w-full flex items-center justify-center gap-3 border border-gray-300 py-2 rounded-md hover:bg-gray-100 transition"
-        >
-          <FcGoogle className="text-xl" />
-          <span className="text-sm font-medium text-gray-700">
-            Continue with Google
-          </span>
-        </button>
+        <SocialLogin></SocialLogin>
       </div>
     </div>
   );

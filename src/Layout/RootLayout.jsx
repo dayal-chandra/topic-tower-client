@@ -1,15 +1,16 @@
 import React from "react";
 import { Outlet } from "react-router";
 import Navbar from "../pages/Home/Navbar/Navbar";
+import Footer from "../pages/Home/Footer/Footer";
 
 const RootLayout = () => {
   return (
     <div>
       <Navbar></Navbar>
-      <main className="">
+      <main className="min-h-[calc(100vh-345px)">
         <Outlet></Outlet>
       </main>
-      <h1>Footer</h1>
+      <Footer></Footer>
     </div>
   );
 };

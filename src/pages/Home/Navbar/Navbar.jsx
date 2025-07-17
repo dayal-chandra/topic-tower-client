@@ -44,10 +44,8 @@ const Navbar = () => {
   return (
     <div className="shadow-md">
       <nav className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-        {/* Left side: Logo */}
         <LogoIcon />
 
-        {/* Right side: Desktop Nav */}
         <div className="hidden md:flex items-center gap-4">
           <Link to="/">Home</Link>
           <Link to="/membership">Membership</Link>
@@ -77,12 +75,12 @@ const Navbar = () => {
 
               {dropdownOpen && (
                 <div className="absolute right-0 mt-2 w-64 bg-white text-black border-2 border-[#d8fb78] shadow-lg rounded-md p-2 z-10">
-                  <p className="text-sm font-semibold text-center">
+                  <p className="text-sm font-semibold text-center py-3">
                     {user.displayName}
                   </p>
                   <Link
                     to="/dashboard"
-                    className="block px-2 py-1 hover:bg-primary/10 rounded"
+                    className="block px-2 py-1 hover:bg-primary/10  border-b border-gray-200"
                     onClick={() => setDropdownOpen(false)}
                   >
                     Dashboard
@@ -92,7 +90,7 @@ const Navbar = () => {
                       logout();
                       setDropdownOpen(false);
                     }}
-                    className="w-full text-left px-2 py-1 hover:bg-primary/10 rounded"
+                    className="w-full text-left px-2 py-1 hover:bg-primary/10  border-b border-gray-200"
                   >
                     Logout
                   </button>
@@ -102,7 +100,6 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Right side: Mobile */}
         <div className="md:hidden flex items-center gap-3">
           <FaBell className="text-xl" />
           <button type="button" onClick={toggleTheme}>
@@ -119,7 +116,6 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50">
           <div

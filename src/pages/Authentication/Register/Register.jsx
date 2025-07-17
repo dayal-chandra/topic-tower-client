@@ -2,142 +2,167 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { updateProfile } from "firebase/auth";
-import useAuth from "../../../hooks/useAuth";
 import SocialLogin from "../SocialLogin/SocialLogin";
+import useAuth from "../../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const Register = () => {
-  const { signUp } = useAuth();
-  const navigate = useNavigate();
-  const [authError, setAuthError] = useState("");
-
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const [photoError, setPhotoError] = useState("");
+  const { signUp } = useAuth();
+  const navigate = useNavigate();
+  const imgbbApiKey = "a10b3bc996076f4187f96a1ccfaf16f2";
 
-  const onSubmit = async ({ name, photo, email, password }) => {
-    setAuthError("");
+  const onSubmit = (data) => {
+    if (!data.photo[0]) {
+      setPhotoError("Photo is required");
+      return;
+    }
+
+    setPhotoError("");
+    handleSignIn(data);
+  };
+
+  const handleSignIn = async (data) => {
+    const { email, password, name, photo } = data;
+
+    const imageFile = photo[0];
+    const formData = new FormData();
+    formData.append("image", imageFile);
+
     try {
-      const result = await signUp(email, password);
-      await updateProfile(result.user, {
+      const res = await fetch(
+        `https://api.imgbb.com/1/upload?key=${imgbbApiKey}`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+      const result = await res.json();
+      const photoURL = result.data.display_url;
+
+      const userCredential = await signUp(email, password);
+
+      await updateProfile(userCredential.user, {
         displayName: name,
-        photoURL: photo,
+        photoURL,
       });
+
+      Swal.fire({
+        position: "center",
+        icon: "success",
+        title: "Registration successful!",
+        showConfirmButton: false,
+        timer: 1500,
+      });
+
       navigate("/");
-    } catch (error) {
-      setAuthError("Registration failed. Please try again.");
+    } catch (err) {
+      console.error("Error signing up:", err);
+      Swal.fire({
+        position: "center",
+        icon: "error",
+        title: err.message,
+        showConfirmButton: false,
+        timer: 1500,
+      });
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white shadow-md rounded-lg p-8 space-y-6">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold text-center text-gray-800">
-            Create an Account
-          </h2>
-          <p className="text-sm text-center text-gray-500">
-            Please register to continue
-          </p>
-        </div>
-
-        {authError && (
-          <div className="text-red-600 text-sm text-center">{authError}</div>
-        )}
+    <div className="flex items-center justify-center mt-10">
+      <div className="max-w-md w-full bg-white border p-8 rounded-xl shadow-lg space-y-6">
+        <h2 className="text-2xl font-semibold text-center">Register</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Name
             </label>
             <input
               type="text"
-              {...register("name", { required: true })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
-              placeholder="Your name"
+              {...register("name", { required: "Name is required" })}
+              placeholder="Your full name"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-[#d8fb78]"
             />
             {errors.name && (
-              <span className="text-sm text-red-600">Name is required</span>
+              <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
             )}
           </div>
 
-          {/* Photo URL */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Photo URL
-            </label>
-            <input
-              type="text"
-              {...register("photo", { required: true })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
-              placeholder="https://example.com/photo.jpg"
-            />
-            {errors.photo && (
-              <span className="text-sm text-red-600">
-                Photo URL is required
-              </span>
-            )}
-          </div>
-
-          {/* Email */}
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Email
             </label>
             <input
               type="email"
-              {...register("email", { required: true })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
-              placeholder="you@example.com"
+              {...register("email", { required: "Email is required" })}
+              placeholder="Your email"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-[#d8fb78]"
             />
             {errors.email && (
-              <span className="text-sm text-red-600">Email is required</span>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
             )}
           </div>
 
-          {/* Password */}
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Password
             </label>
             <input
               type="password"
-              {...register("password", { required: true, minLength: 6 })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
-              placeholder="••••••••"
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 6,
+                  message: "Password must be at least 6 characters",
+                },
+              })}
+              placeholder="Create password"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
             />
-            {errors.password?.type === "required" && (
-              <span className="text-sm text-red-600">Password is required</span>
-            )}
-            {errors.password?.type === "minLength" && (
-              <span className="text-sm text-red-600">
-                Password must be at least 6 characters
-              </span>
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.password.message}
+              </p>
             )}
           </div>
 
-          {/* Submit */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Upload Photo
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              {...register("photo", { required: true })}
+              className="mt-1 w-full"
+            />
+            {photoError && (
+              <p className="text-red-500 text-sm mt-1">{photoError}</p>
+            )}
+          </div>
+
           <button
             type="submit"
-            className="w-full bg-[#d8fb78] text-black py-2 border border-[#d8fb78] rounded-md font-medium hover:bg-transparent transition"
+            className="w-full py-2 px-4 bg-[#d8fb78] transition"
           >
             Register
           </button>
         </form>
 
-        <div className="text-center">
-          <p className="text-sm text-gray-500">
-            Already have an account?{" "}
-            <Link
-              to="/login"
-              className="text-primary font-semibold hover:underline"
-            >
-              Login here
-            </Link>
-          </p>
-        </div>
+        <p className="text-center text-sm text-gray-600">
+          Already have an account?{" "}
+          <Link to="/login" className="text-blue-600 hover:underline">
+            Login here
+          </Link>
+        </p>
 
         <div className="flex items-center justify-center">
           <div className="w-full border-t border-gray-200"></div>
@@ -145,7 +170,7 @@ const Register = () => {
           <div className="w-full border-t border-gray-200"></div>
         </div>
 
-        <SocialLogin />
+        <SocialLogin></SocialLogin>
       </div>
     </div>
   );
