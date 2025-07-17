@@ -5,6 +5,7 @@ import Login from "../pages/Authentication/Login/Login";
 import AuthLayout from "../Layout/AuthLayout";
 import Register from "../pages/Authentication/Register/Register";
 import Membership from "../pages/Membership/Membership";
+import DashboardLayout from "../Layout/DashboardLayout";
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,16 @@ export const router = createBrowserRouter([
       {
         path: "register",
         Component: Register,
+      },
+    ],
+  },
+  {
+    path: "/dashboard",
+    Component: DashboardLayout,
+    children: [
+      {
+        path: "my-profile",
+        element: <h1>My profile</h1>,
       },
     ],
   },

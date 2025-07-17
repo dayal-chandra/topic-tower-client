@@ -42,7 +42,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div className="shadow-md fixed w-full top-0 z-50">
+    <div className="shadow-md fixed w-full top-0 z-50  bg-gradient-to-r from-green-100 to-blue-100  text-black">
       <nav className="max-w-7xl mx-auto py-3 flex justify-between items-center">
         <LogoIcon />
 
@@ -60,7 +60,7 @@ const Navbar = () => {
 
           {!user ? (
             <Link to="/login">
-              <button className="bg-[#d8fb78] text-black px-4 py-[5px] rounded border border-[#d8fb78]">
+              <button className="bg-[#d8fb78] text-black px-4 py-[5px] rounded border">
                 Join Us
               </button>
             </Link>
