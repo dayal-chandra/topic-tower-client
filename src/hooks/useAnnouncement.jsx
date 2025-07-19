@@ -1,11 +1,18 @@
-import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "./useAxiosSecure";
 
-const useAnnouncement = () => {
-  return (
-    <div>
-      <h1>hello</h1>
-    </div>
-  );
+const useAnnouncements = () => {
+  const axiosSecure = useAxiosSecure();
+
+  const { data: announcements = [], isLoading } = useQuery({
+    queryKey: ["announcements"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/announcements");
+      return res.data;
+    },
+  });
+
+  return { announcements, count: announcements.length, isLoading };
 };
 
-export default useAnnouncement;
+export default useAnnouncements;

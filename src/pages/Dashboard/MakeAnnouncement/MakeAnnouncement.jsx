@@ -43,6 +43,7 @@ const MakeAnnouncement = () => {
         <input
           {...register("authorImage")}
           placeholder={user.photoURL}
+          defaultValue={user.photoURL}
           readOnly
           className="input input-bordered w-full"
           required
@@ -50,6 +51,7 @@ const MakeAnnouncement = () => {
         <input
           {...register("authorName")}
           placeholder={user.displayName}
+          defaultValue={user.displayName}
           readOnly
           className="input input-bordered w-full"
           required

@@ -12,6 +12,7 @@ import AddPost from "../pages/Dashboard/AddPost/AddPost";
 import MyPosts from "../pages/Dashboard/MyPosts/MyPosts";
 import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
 import MakeAnnouncement from "../pages/Dashboard/MakeAnnouncement/MakeAnnouncement";
+import PostDetails from "../pages/Home/PostDetails/PostDetails";
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
       {
         path: "/membership",
         Component: Membership,
+      },
+      {
+        path: "/post-details/:id",
+        Component: PostDetails,
       },
     ],
   },

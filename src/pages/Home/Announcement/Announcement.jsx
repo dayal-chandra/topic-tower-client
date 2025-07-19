@@ -15,8 +15,8 @@ const Announcement = () => {
   if (!announcements.length) return null;
 
   return (
-    <div className="px-5 md:px-0 mt-28">
-      <div className="bg-yellow-50 text-black p-5 rounded-xl shadow-md my-5 max-w-5xl mx-auto">
+    <div className="max-w-7xl mx-auto rounded-xl bg-gradient-to-r from-blue-100 to-green-100 px-5 md:px-0 mt-28 flex justify-center items-center">
+      <div className=" text-black p-5 rounded-xl shadow-xl my-5 max-w-3xl mx-auto">
         <h2 className="text-3xl font-bold mb-3">📢 Announcements</h2>
         <div className="space-y-3">
           {announcements.map((a) => (

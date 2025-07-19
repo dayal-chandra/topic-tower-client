@@ -4,10 +4,11 @@ import { Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { MdOutlineWbSunny } from "react-icons/md";
 import LogoIcon from "../../../shared/LogoIcon/LogoIcon";
+import useAnnouncements from "../../../hooks/useAnnouncement";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-
+  const { count } = useAnnouncements();
   const [theme, setTheme] = useState(false);
 
   useEffect(() => {
@@ -49,7 +50,15 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-4">
           <Link to="/">Home</Link>
           <Link to="/membership">Membership</Link>
-          <FaBell className="text-xl" />
+          <div className="relative">
+            <FaBell className="text-xl" />
+
+            {count > 0 && (
+              <span className="absolute -top-2 -right-2.5 text-xs px-1.5 py-0.5 rounded-full">
+                {count}
+              </span>
+            )}
+          </div>
           <button type="button" onClick={toggleTheme}>
             {theme ? (
               <MdOutlineWbSunny className="text-xl" />
@@ -70,11 +79,12 @@ const Navbar = () => {
                 src={user.photoURL}
                 alt="Profile"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="w-10 h-10 object-cover rounded-full border-2 border-[#d8fb78] cursor-pointer"
+                className="w-10 h-10 object-cover rounded-full border-2 border-green-600 cursor-pointer"
               />
 
+              {/* Dropdown */}
               {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-white text-black border-2 border-[#d8fb78] shadow-lg rounded-md p-2 z-10">
+                <div className="absolute right-0 mt-2 w-64 bg-white text-black border-2 border-green-600 shadow-lg rounded-md p-2 z-10">
                   <p className="text-sm font-semibold text-center py-3">
                     {user.displayName}
                   </p>
