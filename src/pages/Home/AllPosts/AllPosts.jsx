@@ -33,7 +33,7 @@ const AllPosts = () => {
             <Link to={`/post-details/${post._id}`}>
               <div
                 key={post._id}
-                className="bg-white p-5 rounded-2xl shadow-xl border flex flex-col justify-between h-full"
+                className=" bg-gradient-to-r from-blue-100 to-green-100 text-black p-5 rounded-2xl shadow-xl border flex flex-col justify-between h-full"
               >
                 {/* Author Info */}
                 <div className="flex gap-3 items-center">

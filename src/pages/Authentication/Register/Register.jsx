@@ -87,7 +87,7 @@ const Register = () => {
               type="text"
               {...register("name", { required: "Name is required" })}
               placeholder="Your full name"
-              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-[#d8fb78]"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-green-700"
             />
             {errors.name && (
               <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
@@ -102,7 +102,7 @@ const Register = () => {
               type="email"
               {...register("email", { required: "Email is required" })}
               placeholder="Your email"
-              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-[#d8fb78]"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2  focus:ring-green-700"
             />
             {errors.email && (
               <p className="text-red-500 text-sm mt-1">
@@ -125,7 +125,7 @@ const Register = () => {
                 },
               })}
               placeholder="Create password"
-              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
+              className="mt-1 w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-700"
             />
             {errors.password && (
               <p className="text-red-500 text-sm mt-1">
@@ -142,7 +142,7 @@ const Register = () => {
               type="file"
               accept="image/*"
               {...register("photo", { required: true })}
-              className="mt-1 w-full"
+              className="mt-1 w-full border py-2 pl-4 rounded"
             />
             {photoError && (
               <p className="text-red-500 text-sm mt-1">{photoError}</p>

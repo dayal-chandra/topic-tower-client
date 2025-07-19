@@ -41,13 +41,13 @@ const AddPost = () => {
 
   if (data >= 5) {
     return (
-      <div className="max-w-3xl mx-auto p-6 bg-base-200 rounded shadow text-center">
+      <div className="max-w-3xl mx-auto p-6 bg-gradient-to-r from-blue-100 to-green-100 rounded shadow text-center">
         <p className="mb-4 text-lg text-black font-semibold">
           You have reached the maximum of 5 posts.
         </p>
         <Link
           to="/membership"
-          className="bg-[#d8fb78] text-black px-6 py-2 rounded"
+          className="bg-green-600 text-white px-6 py-2 rounded"
         >
           Become a Member
         </Link>

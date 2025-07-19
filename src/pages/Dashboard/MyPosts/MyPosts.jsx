@@ -55,7 +55,7 @@ const MyPosts = () => {
                 <td className="py-3 px-4">{post.upVote - post.downVote}</td>
                 <td className="py-3 px-4 space-x-2">
                   <Link
-                    to={`/post/${post._id}`}
+                    to={`/post-details/${post._id}`}
                     className="bg-[#0fbc40] text-white px-3 py-1 rounded"
                   >
                     Comment

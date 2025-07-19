@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineWbSunny } from "react-icons/md";
 import LogoIcon from "../../../shared/LogoIcon/LogoIcon";
 import useAnnouncements from "../../../hooks/useAnnouncement";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -69,7 +70,7 @@ const Navbar = () => {
 
           {!user ? (
             <Link to="/login">
-              <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-[5px] rounded border">
+              <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-[5px] rounded ">
                 Join Us
               </button>
             </Link>
@@ -84,23 +85,41 @@ const Navbar = () => {
 
               {/* Dropdown */}
               {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-white text-black border-2 border-green-600 shadow-lg rounded-md p-2 z-10">
+                <div className="absolute right-0 mt-2 w-64  bg-gradient-to-r from-blue-100 to-green-100 text-black border-2 border-green-600 shadow-lg rounded-md py-2 z-10">
                   <p className="text-sm font-semibold text-center py-3">
                     {user.displayName}
                   </p>
                   <Link
                     to="/dashboard"
-                    className="block px-2 py-1 hover:bg-primary/10  border-b border-gray-200"
+                    className="block px-2 py-1  hover:bg-green-700 hover:text-white   border-b border-green-700"
                     onClick={() => setDropdownOpen(false)}
                   >
                     Dashboard
                   </Link>
                   <button
                     onClick={() => {
-                      logout();
-                      setDropdownOpen(false);
+                      logout()
+                        .then(() => {
+                          Swal.fire({
+                            icon: "success",
+                            title: "Logged Out",
+                            text: "You have been successfully logged out.",
+                            timer: 2000,
+                            showConfirmButton: false,
+                            position: "center",
+                          });
+                          setDropdownOpen(false);
+                        })
+                        .catch((error) => {
+                          console.error("Logout Error:", error);
+                          Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: "Something went wrong during logout.",
+                          });
+                        });
                     }}
-                    className="w-full text-left px-2 py-1 hover:bg-primary/10  border-b border-gray-200"
+                    className="w-full text-left px-2 py-1 hover:bg-green-700 hover:text-white border-b border-green-700"
                   >
                     Logout
                   </button>

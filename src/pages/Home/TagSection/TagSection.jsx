@@ -37,7 +37,7 @@ const TagSection = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto py-10 px-6 bg-gray-50 text-black rounded-md shadow">
+    <section className="max-w-7xl mx-auto py-10 px-6  bg-gradient-to-r from-blue-100 to-green-100 text-black rounded-xl shadow">
       <h2 className="text-3xl font-bold mb-6">Explore Posts by Tags</h2>
 
       {/* Tags UI */}
@@ -51,8 +51,8 @@ const TagSection = () => {
               onClick={() => handleTagClick(tag)}
               className={`px-4 py-1 rounded-full text-sm transition ${
                 tag === selectedTag
-                  ? "bg-gray-600 text-white"
-                  : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                  ? "bg-green-600 text-white"
+                  : "bg-gray-300 text-blue-700 hover:bg-blue-200"
               }`}
             >
               #{tag}

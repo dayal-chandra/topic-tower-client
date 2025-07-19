@@ -28,7 +28,7 @@ const DashboardLayout = () => {
 
       {/* Sidebar */}
       <aside
-        className={`bg-gray-200 text-black p-6 shadow-md w-64 transform transition-transform duration-300 
+        className={` bg-gradient-to-r from-blue-100 to-green-100 text-black p-6 shadow-md w-64 transform transition-transform duration-300 
         md:translate-x-0 md:static absolute z-50 h-full top-0 left-0 
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
       >

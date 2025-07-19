@@ -25,7 +25,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/membership",
-        Component: Membership,
+        element: (
+          <PrivateRoute>
+            <Membership></Membership>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/post-details/:id",
