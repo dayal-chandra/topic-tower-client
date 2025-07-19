@@ -1,13 +1,20 @@
 import { useState } from "react";
 
 const Banner = ({ onSearch }) => {
+  // const [searchText, setSearchText] = useState("");
+
+  // const handleSearch = (e) => {
+  //   e.preventDefault();
+  //   if (searchText.trim()) {
+  //     onSearch(searchText.trim());
+  //   }
+  // };
+
   const [searchText, setSearchText] = useState("");
 
-  const handleSearch = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (searchText.trim()) {
-      onSearch(searchText.trim());
-    }
+    onSearch(searchText); // Call the parent with the search term
   };
 
   return (
@@ -21,15 +28,15 @@ const Banner = ({ onSearch }) => {
         </p>
 
         <form
-          onSubmit={handleSearch}
+          onSubmit={handleSubmit}
           className="flex flex-col md:flex-row items-center justify-center gap-2"
         >
           <input
             type="text"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Search by tag (e.g., react, jwt, node)"
-            className="w-full max-w-md px-4 py-2 border text-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search by tag (javascript, react, mongodb, firebase)"
+            className="w-full max-w-md px-4 py-2 border text-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
           />
           <button
             type="submit"

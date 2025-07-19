@@ -8,7 +8,7 @@ const MyPosts = () => {
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  console.log(user.email);
+  // console.log(user.email);
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ["myPosts", user?.email],
     queryFn: async () => {

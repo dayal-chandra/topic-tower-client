@@ -22,7 +22,7 @@ const AllPosts = () => {
   if (error) return <p className="text-red-500">Error: {error.message}</p>;
 
   return (
-    <div className="py-20 max-w-7xl mx-auto ">
+    <div className="py-20 max-w-7xl mx-auto px-5">
       <h2 className="text-2xl font-bold mb-4 text-center">All Posts</h2>
       {posts.length === 0 ? (
         <p>No posts available.</p>
@@ -61,9 +61,7 @@ const AllPosts = () => {
                   {post.title}
                 </h3>
 
-                <button className="self-start bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full hover:bg-blue-200 transition">
-                  #{post.tag}
-                </button>
+                <p className="text-xs text-blue-500 mt-2">#{post.tag}</p>
               </div>
 
               {/* Action Buttons */}
