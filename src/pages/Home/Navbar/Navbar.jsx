@@ -60,7 +60,7 @@ const Navbar = () => {
 
           {!user ? (
             <Link to="/login">
-              <button className="bg-[#d8fb78] text-black px-4 py-[5px] rounded border">
+              <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-[5px] rounded border">
                 Join Us
               </button>
             </Link>

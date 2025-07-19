@@ -1,21 +1,32 @@
-import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
-const Announcement = ({ announcements }) => {
-  if (!announcements || announcements.length === 0) return null;
+const Announcement = () => {
+  const axiosSecure = useAxiosSecure();
+
+  const { data: announcements = [] } = useQuery({
+    queryKey: ["announcements"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/announcements");
+      return res.data;
+    },
+  });
+
+  if (!announcements.length) return null;
+
   return (
-    <div className="max-w-5xl mx-auto my-8 px-4">
-      <h2 className="text-2xl font-semibold mb-4">📢 Announcements</h2>
-      <div className="space-y-4">
-        {announcements.map((item) => (
-          <div
-            key={item._id}
-            className="p-4 border-l-4 border-yellow-400 bg-yellow-50 rounded-md shadow"
-          >
-            <h3 className="font-bold text-lg">{item.title}</h3>
-            <p className="text-sm text-gray-700">{item.message}</p>
-            <p className="text-xs text-gray-500 mt-1">📅 {item.date}</p>
-          </div>
-        ))}
+    <div className="px-5 md:px-0 mt-28">
+      <div className="bg-yellow-50 text-black p-5 rounded-xl shadow-md my-5 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-bold mb-3">📢 Announcements</h2>
+        <div className="space-y-3">
+          {announcements.map((a) => (
+            <div key={a._id} className="border-l-4 border-yellow-500 pl-4">
+              <h3 className="text-md font-semibold">{a.title}</h3>
+              <p className="text-gray-600">{a.description}</p>
+              <p className="text-sm text-gray-400">By {a.authorName}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

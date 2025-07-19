@@ -11,6 +11,7 @@ import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
 import AddPost from "../pages/Dashboard/AddPost/AddPost";
 import MyPosts from "../pages/Dashboard/MyPosts/MyPosts";
 import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
+import MakeAnnouncement from "../pages/Dashboard/MakeAnnouncement/MakeAnnouncement";
 
 export const router = createBrowserRouter([
   {
@@ -74,6 +75,15 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyPosts></MyPosts>
+          </PrivateRoute>
+        ),
+      },
+
+      {
+        path: "make-announcement",
+        element: (
+          <PrivateRoute>
+            <MakeAnnouncement></MakeAnnouncement>
           </PrivateRoute>
         ),
       },

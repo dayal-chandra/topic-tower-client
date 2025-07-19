@@ -72,7 +72,7 @@ const Login = () => {
             <input
               type="email"
               {...register("email", { required: true })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
+              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600"
               placeholder="you@example.com"
             />
             {errors.email && (
@@ -87,7 +87,7 @@ const Login = () => {
             <input
               type="password"
               {...register("password", { required: true })}
-              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#d8fb78]"
+              className="mt-1 w-full px-4 py-2 border text-gray-600 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600"
               placeholder="••••••••"
             />
             {errors.password && (
@@ -97,7 +97,7 @@ const Login = () => {
 
           <button
             type="submit"
-            className="w-full bg-[#d8fb78] text-black py-2 border border-[#d8fb78] rounded-md font-medium hover:bg-transparent transition"
+            className="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-md font-medium "
           >
             Login
           </button>

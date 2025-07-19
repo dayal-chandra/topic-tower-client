@@ -24,12 +24,10 @@ const SocialLogin = () => {
 
       <button
         onClick={handleGoogleSignIn}
-        className="w-full flex items-center justify-center gap-3 border border-gray-300 py-2 rounded-md hover:bg-gray-100 transition"
+        className="w-full flex items-center justify-center gap-3 border border-gray-300 py-2 rounded-md text-black hover:text-white hover:bg-green-700 transition"
       >
         <FcGoogle className="text-xl" />
-        <span className="text-sm font-medium text-gray-700">
-          Continue with Google
-        </span>
+        <span className="text-sm font-medium ">Continue with Google</span>
       </button>
     </div>
   );

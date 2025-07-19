@@ -38,7 +38,7 @@ const TagSection = () => {
 
   return (
     <section className="max-w-7xl mx-auto py-10 px-6 bg-gray-50 text-black rounded-md shadow">
-      <h2 className="text-xl font-bold mb-4">Explore Posts by Tags</h2>
+      <h2 className="text-3xl font-bold mb-6">Explore Posts by Tags</h2>
 
       {/* Tags UI */}
       {loadingTags ? (
@@ -65,7 +65,7 @@ const TagSection = () => {
       {selectedTag && (
         <h3 className="text-lg font-semibold mb-2 text-gray-700">
           Showing posts for:{" "}
-          <span className="text-gray-600">#{selectedTag}</span>
+          <span className="text-blue-600">#{selectedTag}</span>
         </h3>
       )}
 

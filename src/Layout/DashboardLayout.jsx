@@ -2,7 +2,13 @@ import { useState } from "react";
 import { Outlet, NavLink, Link } from "react-router";
 import LogoIcon from "../shared/LogoIcon/LogoIcon";
 import { IoClose, IoMenu } from "react-icons/io5";
-import { FaHome, FaUser, FaPlusCircle, FaFileAlt } from "react-icons/fa";
+import {
+  FaHome,
+  FaUser,
+  FaPlusCircle,
+  FaFileAlt,
+  FaBullhorn,
+} from "react-icons/fa";
 
 const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -75,6 +81,18 @@ const DashboardLayout = () => {
           >
             <FaFileAlt className="w-4 h-4" />
             My Posts
+          </NavLink>
+          <NavLink
+            to="/dashboard/make-announcement"
+            className={({ isActive }) =>
+              `flex items-center gap-2 ${
+                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              }`
+            }
+            onClick={() => setIsSidebarOpen(false)}
+          >
+            <FaBullhorn className="w-4 h-4" />
+            Make Announcement
           </NavLink>
         </nav>
       </aside>
