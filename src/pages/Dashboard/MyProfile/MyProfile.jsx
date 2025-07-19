@@ -36,7 +36,7 @@ const MyProfile = () => {
         <img
           src={user.photoURL}
           alt="Profile"
-          className="w-24 h-24 rounded-full shadow"
+          className="w-24 h-24 object-cover rounded-full shadow"
         />
         <div>
           <h2 className="text-2xl font-bold">{user.displayName}</h2>

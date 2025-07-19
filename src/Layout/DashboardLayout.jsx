@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Outlet, NavLink, Link } from "react-router";
 import LogoIcon from "../shared/LogoIcon/LogoIcon";
 import { IoClose, IoMenu } from "react-icons/io5";
+import { FaHome, FaUser, FaPlusCircle, FaFileAlt } from "react-icons/fa";
 
 const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -27,33 +28,52 @@ const DashboardLayout = () => {
       >
         <LogoIcon />
         <h2 className="text-xl font-bold mt-6 mb-4">Dashboard</h2>
+
         <nav className="flex flex-col gap-2">
-          <Link to="/">Home</Link>
+          <NavLink
+            to="/dashboard"
+            className="flex items-center gap-2 text-gray-700 hover:text-[#0fbc40]"
+          >
+            <FaHome className="w-4 h-4" />
+            Home
+          </NavLink>
+
           <NavLink
             to="/dashboard/my-profile"
             className={({ isActive }) =>
-              isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              `flex items-center gap-2 ${
+                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              }`
             }
             onClick={() => setIsSidebarOpen(false)}
           >
+            <FaUser className="w-4 h-4" />
             My Profile
           </NavLink>
+
           <NavLink
             to="/dashboard/add-post"
             className={({ isActive }) =>
-              isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              `flex items-center gap-2 ${
+                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              }`
             }
             onClick={() => setIsSidebarOpen(false)}
           >
+            <FaPlusCircle className="w-4 h-4" />
             Add Post
           </NavLink>
+
           <NavLink
             to="/dashboard/my-posts"
             className={({ isActive }) =>
-              isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              `flex items-center gap-2 ${
+                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+              }`
             }
             onClick={() => setIsSidebarOpen(false)}
           >
+            <FaFileAlt className="w-4 h-4" />
             My Posts
           </NavLink>
         </nav>

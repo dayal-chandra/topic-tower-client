@@ -43,7 +43,7 @@ const Navbar = () => {
 
   return (
     <div className="shadow-md fixed w-full top-0 z-50  bg-gradient-to-r from-green-100 to-blue-100  text-black">
-      <nav className="max-w-7xl mx-auto py-3 px-5 flex justify-between items-center">
+      <nav className="max-w-7xl mx-auto py-3 px-5 md:px-0 flex justify-between items-center">
         <LogoIcon />
 
         <div className="hidden md:flex items-center gap-4">
@@ -70,7 +70,7 @@ const Navbar = () => {
                 src={user.photoURL}
                 alt="Profile"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="w-10 h-10 rounded-full border-2 border-[#d8fb78] cursor-pointer"
+                className="w-10 h-10 object-cover rounded-full border-2 border-[#d8fb78] cursor-pointer"
               />
 
               {dropdownOpen && (

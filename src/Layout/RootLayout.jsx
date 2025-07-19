@@ -5,9 +5,9 @@ import Footer from "../pages/Home/Footer/Footer";
 
 const RootLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Navbar></Navbar>
-      <main className="pt-14 min-h-[calc(100vh-345px)">
+      <main className="flex-grow pt-14">
         <Outlet></Outlet>
       </main>
       <Footer></Footer>

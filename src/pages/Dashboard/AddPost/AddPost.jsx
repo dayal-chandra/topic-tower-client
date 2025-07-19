@@ -3,7 +3,7 @@ import Select from "react-select";
 import useAuth from "../../../hooks/useAuth";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 
 const tagOptions = [
@@ -17,6 +17,7 @@ const tagOptions = [
 const AddPost = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -75,6 +76,7 @@ const AddPost = () => {
           showConfirmButton: false,
           timer: 1500,
         });
+        navigate("/");
       }
     });
   };
@@ -87,7 +89,7 @@ const AddPost = () => {
           <img
             src={user.photoURL}
             alt="Author"
-            className="w-12 h-12 rounded-full"
+            className="w-12 h-12 object-cover rounded-full"
           />
           <div>
             <p className="font-semibold">{user.displayName}</p>
