@@ -22,8 +22,8 @@ const AllPosts = () => {
   if (error) return <p className="text-red-500">Error: {error.message}</p>;
 
   return (
-    <div className="py-20 max-w-7xl mx-auto px-5">
-      <h2 className="text-2xl font-bold mb-4 text-center">All Posts</h2>
+    <div className="py-20 max-w-7xl mx-auto px-5 md:px-0">
+      <h2 className="text-3xl font-bold mb-6 text-center">All Posts</h2>
       {posts.length === 0 ? (
         <p>No posts available.</p>
       ) : (

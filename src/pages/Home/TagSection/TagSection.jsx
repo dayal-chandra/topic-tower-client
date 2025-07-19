@@ -1,21 +1,102 @@
-const tags = ["javascript", "react", "node", "css", "html", "mongodb"];
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
-const TagSection = ({ onTagClick }) => {
+const TagSection = () => {
+  const axiosSecure = useAxiosSecure();
+  const [selectedTag, setSelectedTag] = useState("");
+
+  //Fetch all unique tags
+  const { data: tags = [], isLoading: loadingTags } = useQuery({
+    queryKey: ["tags"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/tags");
+      return res.data;
+    },
+  });
+
+  //Fetch posts by selected tag
+  const {
+    data: postsByTag = [],
+    isLoading: loadingPosts,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: ["postsByTag", selectedTag],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/search?tag=${selectedTag}`);
+      return res.data;
+    },
+    enabled: false,
+  });
+
+  //Handle tag click
+  const handleTagClick = (tag) => {
+    setSelectedTag(tag);
+    refetch();
+  };
+
   return (
-    <div className="my-8 px-5 flex flex-col justify-center items-center">
-      <h2 className="text-3xl font-semibold mb-4">Browse by Tags</h2>
-      <div className="flex flex-wrap gap-3">
-        {tags.map((tag, index) => (
-          <button
-            key={index}
-            onClick={() => onTagClick(tag)}
-            className="bg-blue-100 text-blue-700 px-4 py-1 rounded-full hover:bg-blue-200 transition"
-          >
-            #{tag}
-          </button>
-        ))}
-      </div>
-    </div>
+    <section className="max-w-7xl mx-auto py-10 px-6 bg-gray-50 text-black rounded-md shadow">
+      <h2 className="text-xl font-bold mb-4">Explore Posts by Tags</h2>
+
+      {/* Tags UI */}
+      {loadingTags ? (
+        <p>Loading tags...</p>
+      ) : (
+        <div className="flex flex-wrap gap-3 mb-6">
+          {tags.map((tag, idx) => (
+            <button
+              key={idx}
+              onClick={() => handleTagClick(tag)}
+              className={`px-4 py-1 rounded-full text-sm transition ${
+                tag === selectedTag
+                  ? "bg-gray-600 text-white"
+                  : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+              }`}
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Selected tag heading */}
+      {selectedTag && (
+        <h3 className="text-lg font-semibold mb-2 text-gray-700">
+          Showing posts for:{" "}
+          <span className="text-gray-600">#{selectedTag}</span>
+        </h3>
+      )}
+
+      {/* Posts UI */}
+      {loadingPosts ? (
+        <p>Loading posts...</p>
+      ) : isError ? (
+        <p className="text-red-500">Failed to load posts.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {postsByTag.length === 0 ? (
+            <p className="col-span-full text-gray-500">
+              No posts found for this tag.
+            </p>
+          ) : (
+            postsByTag.map((post) => (
+              <div
+                key={post._id}
+                className="bg-white rounded-lg shadow-xl p-4 flex flex-col justify-between"
+              >
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {post.title}
+                </h3>
+
+                <p className="text-xs text-blue-500 mt-2">#{post.tag}</p>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </section>
   );
 };
 

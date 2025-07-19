@@ -1,20 +1,11 @@
 import { useState } from "react";
 
 const Banner = ({ onSearch }) => {
-  // const [searchText, setSearchText] = useState("");
-
-  // const handleSearch = (e) => {
-  //   e.preventDefault();
-  //   if (searchText.trim()) {
-  //     onSearch(searchText.trim());
-  //   }
-  // };
-
   const [searchText, setSearchText] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSearch(searchText); // Call the parent with the search term
+    onSearch(searchText);
   };
 
   return (

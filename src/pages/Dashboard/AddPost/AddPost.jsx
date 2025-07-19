@@ -11,6 +11,10 @@ const tagOptions = [
   { value: "React", label: "React" },
   { value: "Firebase", label: "Firebase" },
   { value: "CSS", label: "CSS" },
+  { value: "HTML", label: "HTML" },
+  { value: "Express", label: "Express" },
+  { value: "Node.js", label: "Node.js" },
+  { value: "TypeScript", label: "TypeScript" },
   { value: "MongoDB", label: "MongoDB" },
 ];
 
