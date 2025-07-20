@@ -52,7 +52,7 @@ const CommentSection = ({ postId }) => {
           </button>
         </form>
       ) : (
-        <p className="text-gray-500">Login to comment</p>
+        <p className="pb-5">Login to comment</p>
       )}
 
       <div className="space-y-4">
@@ -66,7 +66,14 @@ const CommentSection = ({ postId }) => {
               <p className="font-bold">{comment.userName}</p>
               <p>{comment.text}</p>
               <small className="text-gray-400">
-                {new Date(comment.time).toLocaleString()}
+                {new Date(comment.time).toLocaleString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: true,
+                })}
               </small>
             </div>
           </div>

@@ -78,7 +78,9 @@ const ManageUsers = () => {
                   <td className="p-2 border">{user.name}</td>
                   <td className="p-2 border">{user.email}</td>
                   <td className="p-2 border">
-                    {user.role === "member" ? "Yes" : "No"}
+                    {user.role === "member" || user.role === "admin"
+                      ? "Yes"
+                      : "No"}
                   </td>
                   <td className="p-2 border">
                     {user.role !== "admin" ? (
