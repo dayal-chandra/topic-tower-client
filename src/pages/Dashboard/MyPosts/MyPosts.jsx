@@ -33,7 +33,7 @@ const MyPosts = () => {
 
   return (
     <div className="p-6 overflow-x-auto">
-      <h2 className="text-2xl font-bold mb-6">My Posts</h2>
+      <h2 className="text-2xl font-bold mb-6">My Posts - {posts.length}</h2>
 
       {posts.length === 0 ? (
         <p>You haven't added any posts yet.</p>
