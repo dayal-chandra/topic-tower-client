@@ -5,6 +5,7 @@ import { updateProfile } from "firebase/auth";
 import SocialLogin from "../SocialLogin/SocialLogin";
 import useAuth from "../../../hooks/useAuth";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const Register = () => {
   const {
@@ -14,6 +15,7 @@ const Register = () => {
   } = useForm();
   const [photoError, setPhotoError] = useState("");
   const { signUp } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
   const imgbbApiKey = "a10b3bc996076f4187f96a1ccfaf16f2";
 
@@ -26,6 +28,52 @@ const Register = () => {
     setPhotoError("");
     handleSignIn(data);
   };
+
+  // const handleSignIn = async (data) => {
+  //   const { email, password, name, photo } = data;
+
+  //   const imageFile = photo[0];
+  //   const formData = new FormData();
+  //   formData.append("image", imageFile);
+
+  //   try {
+  //     const res = await fetch(
+  //       `https://api.imgbb.com/1/upload?key=${imgbbApiKey}`,
+  //       {
+  //         method: "POST",
+  //         body: formData,
+  //       }
+  //     );
+  //     const result = await res.json();
+  //     const photoURL = result.data.display_url;
+
+  //     const userCredential = await signUp(email, password);
+
+  //     await updateProfile(userCredential.user, {
+  //       displayName: name,
+  //       photoURL,
+  //     });
+
+  //     Swal.fire({
+  //       position: "center",
+  //       icon: "success",
+  //       title: "Registration successful!",
+  //       showConfirmButton: false,
+  //       timer: 1500,
+  //     });
+
+  //     navigate("/");
+  //   } catch (err) {
+  //     console.error("Error signing up:", err);
+  //     Swal.fire({
+  //       position: "center",
+  //       icon: "error",
+  //       title: err.message,
+  //       showConfirmButton: false,
+  //       timer: 1500,
+  //     });
+  //   }
+  // };
 
   const handleSignIn = async (data) => {
     const { email, password, name, photo } = data;
@@ -45,13 +93,26 @@ const Register = () => {
       const result = await res.json();
       const photoURL = result.data.display_url;
 
+      // Step 1: Create user
       const userCredential = await signUp(email, password);
 
+      // Step 2: Update profile
       await updateProfile(userCredential.user, {
         displayName: name,
         photoURL,
       });
 
+      // ✅ Step 3: Save user to database here
+      const userInfo = {
+        name,
+        email,
+        photoURL,
+      };
+
+      await axiosSecure.post("/users", userInfo);
+      console.log("User info saved to DB");
+
+      // Step 4: Notify & redirect
       Swal.fire({
         position: "center",
         icon: "success",
