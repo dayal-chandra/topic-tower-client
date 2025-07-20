@@ -21,26 +21,30 @@ const ManageUsers = () => {
     },
   });
 
-  const handleMakeAdmin = async (id) => {
-    const confirm = await Swal.fire({
+  const handleMakeAdmin = (id) => {
+    Swal.fire({
       title: "Are you sure?",
-      text: "You are about to make this user an admin!",
+      text: "You want to make this user an admin?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Yes, make admin",
-    });
-
-    if (confirm.isConfirmed) {
-      try {
-        const res = await axiosSecure.patch(`/users/admin/${id}`);
-        if (res.data.modifiedCount > 0) {
-          await Swal.fire("Success!", "User is now an admin.", "success");
-          refetch();
-        }
-      } catch (error) {
-        Swal.fire("Error!", "Something went wrong.", error);
+      confirmButtonColor: "#0fbc40",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, make admin!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        axiosSecure.patch(`/users/admin/${id}`).then((res) => {
+          if (res.data?.success) {
+            refetch(); // optional: to reload updated user data
+            Swal.fire({
+              title: "Success!",
+              text: "User has been promoted to admin.",
+              icon: "success",
+              confirmButtonColor: "#0fbc40",
+            });
+          }
+        });
       }
-    }
+    });
   };
 
   return (
