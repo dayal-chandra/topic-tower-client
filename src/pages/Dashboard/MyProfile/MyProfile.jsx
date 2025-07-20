@@ -66,9 +66,7 @@ const MyProfile = () => {
               <Link key={post._id} to={`/post-details/${post._id}`}>
                 <div className="border p-4 rounded-lg shadow">
                   <h4 className="font-bold text-lg">{post.title}</h4>
-                  <p className="text-gray-600 text-sm">
-                    {post.description.slice(0, 100)}...
-                  </p>
+                  <p className="text-sm">{post.description.slice(0, 100)}...</p>
                 </div>
               </Link>
             ))}

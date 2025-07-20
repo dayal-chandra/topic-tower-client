@@ -36,7 +36,7 @@ const MyPosts = () => {
       <h2 className="text-2xl font-bold mb-6">My Posts - {posts.length}</h2>
 
       {posts.length === 0 ? (
-        <p>You haven't added any posts yet.</p>
+        <p>You haven't added any post yet.</p>
       ) : (
         <table className="min-w-full bg-white text-black border rounded shadow">
           <thead className="bg-gray-100 text-left">

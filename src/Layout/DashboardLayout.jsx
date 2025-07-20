@@ -8,10 +8,32 @@ import {
   FaPlusCircle,
   FaFileAlt,
   FaBullhorn,
+  FaUsersCog,
+  FaExclamationTriangle,
+  FaUserShield,
 } from "react-icons/fa";
+import { useQuery } from "@tanstack/react-query";
+import useAuth from "../hooks/useAuth";
+import useAxiosSecure from "../hooks/useAxiosSecure";
+import Loading from "../components/Loading/Loading";
 
 const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+
+  const { data: dbUser = {}, isLoading: userLoading } = useQuery({
+    queryKey: ["dbUser", user?.email],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/users/${user.email}`);
+      return res.data;
+    },
+    enabled: !!user?.email,
+  });
+
+  if (userLoading) {
+    return <Loading></Loading>;
+  }
 
   return (
     <div className="min-h-screen  md:h-screen flex flex-col md:flex-row overflow-hidden">
@@ -82,18 +104,61 @@ const DashboardLayout = () => {
             <FaFileAlt className="w-4 h-4" />
             My Posts
           </NavLink>
-          <NavLink
-            to="/dashboard/make-announcement"
-            className={({ isActive }) =>
-              `flex items-center gap-2 ${
-                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
-              }`
-            }
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <FaBullhorn className="w-4 h-4" />
-            Make Announcement
-          </NavLink>
+          {dbUser?.role === "admin" && (
+            <>
+              <NavLink
+                to="/dashboard/admin-profile"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaUserShield className="w-4 h-4" />
+                Admin Profile
+              </NavLink>
+
+              <NavLink
+                to="/dashboard/manage-users"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaUsersCog className="w-4 h-4" />
+                Manage Users
+              </NavLink>
+
+              <NavLink
+                to="/dashboard/reported-activities"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaExclamationTriangle className="w-4 h-4" />
+                Reported Activities
+              </NavLink>
+
+              <NavLink
+                to="/dashboard/make-announcement"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaBullhorn className="w-4 h-4" />
+                Make Announcement
+              </NavLink>
+            </>
+          )}
         </nav>
       </aside>
 
