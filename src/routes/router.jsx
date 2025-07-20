@@ -13,6 +13,7 @@ import MyPosts from "../pages/Dashboard/MyPosts/MyPosts";
 import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
 import MakeAnnouncement from "../pages/Dashboard/MakeAnnouncement/MakeAnnouncement";
 import PostDetails from "../pages/Home/PostDetails/PostDetails";
+import ManageUsers from "../pages/AdminDashboard/ManageUsers/ManageUsers";
 
 export const router = createBrowserRouter([
   {
@@ -93,6 +94,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MakeAnnouncement></MakeAnnouncement>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "manage-users",
+        element: (
+          <PrivateRoute>
+            <ManageUsers></ManageUsers>
           </PrivateRoute>
         ),
       },
