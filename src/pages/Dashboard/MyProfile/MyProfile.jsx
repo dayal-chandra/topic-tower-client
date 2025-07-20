@@ -2,11 +2,14 @@ import React, { useEffect, useState } from "react";
 import useAuth from "../../../hooks/useAuth";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { FaMedal } from "react-icons/fa";
+import Loading from "../../../components/Loading/Loading";
+import useUserPosts from "../../../hooks/useUserPosts";
 
 const MyProfile = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
   const [dbUser, setDbUser] = useState(null);
+  const { data: recentPosts = [], isLoading } = useUserPosts(user?.email);
 
   useEffect(() => {
     if (user?.email) {
@@ -21,32 +24,54 @@ const MyProfile = () => {
     }
   }, [user?.email, axiosSecure]);
 
-  if (!user || !dbUser)
-    return <p className="text-center">Loading profile...</p>;
+  if (!user || !dbUser) return <Loading></Loading>;
 
   return (
-    <div className="max-w-md mx-auto bg-white shadow-md rounded-xl p-6 mt-10 text-center">
-      <img
-        src={user.photoURL || "https://i.ibb.co/JmYQ6Gf/avatar.png"}
-        alt="Profile"
-        className="w-24 h-24 rounded-full mx-auto border-4 border-green-600"
-      />
-      <h2 className="text-xl font-semibold mt-4">
-        {user.displayName || "No Name"}
-      </h2>
-      <p className="text-gray-600">{user.email}</p>
+    <div>
+      <div className="max-w-md mx-auto bg-gradient-to-r from-blue-100 to-green-100 text-black shadow-md rounded-xl p-6 mt-10 text-center">
+        <img
+          src={user.photoURL || "https://i.ibb.co/JmYQ6Gf/avatar.png"}
+          alt="Profile"
+          className="w-24 h-24 rounded-full mx-auto border-4 border-green-600"
+        />
+        <h2 className="text-xl font-semibold mt-4">
+          {user.displayName || "No Name"}
+        </h2>
+        <p className="text-gray-600">{user.email}</p>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {dbUser.member ? (
-          <>
-            <FaMedal className="text-yellow-500 text-2xl" />
-            <span className="font-semibold text-yellow-600">Gold Member</span>
-          </>
+        <div className="mt-4 flex items-center justify-center gap-2">
+          {dbUser.member ? (
+            <>
+              <FaMedal className="text-yellow-500 text-2xl" />
+              <span className="font-semibold text-yellow-600">Gold Member</span>
+            </>
+          ) : (
+            <>
+              <FaMedal className="text-gray-500 text-2xl" />
+              <span className="font-semibold text-gray-600">Bronze Member</span>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <h3 className="text-xl font-semibold mb-3">Recent Posts</h3>
+
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : recentPosts.length > 0 ? (
+          <ul className="space-y-3">
+            {recentPosts.map((post) => (
+              <li key={post._id} className="border p-4 rounded-lg shadow">
+                <h4 className="font-bold text-lg">{post.title}</h4>
+                <p className="text-gray-600 text-sm">
+                  {post.description.slice(0, 100)}...
+                </p>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <>
-            <FaMedal className="text-gray-500 text-2xl" />
-            <span className="font-semibold text-gray-600">Bronze Member</span>
-          </>
+          <p className="text-gray-500">No recent posts found.</p>
         )}
       </div>
     </div>

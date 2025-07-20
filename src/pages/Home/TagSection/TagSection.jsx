@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import { Link } from "react-router";
 
 const TagSection = () => {
   const axiosSecure = useAxiosSecure();
@@ -82,16 +83,15 @@ const TagSection = () => {
             </p>
           ) : (
             postsByTag.map((post) => (
-              <div
-                key={post._id}
-                className="bg-white rounded-lg shadow-xl p-4 flex flex-col justify-between"
-              >
-                <h3 className="text-lg font-semibold text-gray-800">
-                  {post.title}
-                </h3>
+              <Link key={post._id} to={`/post-details/${post._id}`}>
+                <div className="bg-white rounded-lg shadow-xl p-4 flex flex-col justify-between">
+                  <h3 className="text-lg font-semibold text-gray-800">
+                    {post.title}
+                  </h3>
 
-                <p className="text-xs text-blue-500 mt-2">#{post.tag}</p>
-              </div>
+                  <p className="text-xs text-blue-500 mt-2">#{post.tag}</p>
+                </div>
+              </Link>
             ))
           )}
         </div>

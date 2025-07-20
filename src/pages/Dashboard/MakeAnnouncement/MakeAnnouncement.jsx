@@ -8,8 +8,6 @@ const MakeAnnouncement = () => {
   const { register, handleSubmit, reset } = useForm();
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
-  // console.log(user.displayName);
-  // console.log(user.photoURL);
 
   const onSubmit = async (data) => {
     try {
