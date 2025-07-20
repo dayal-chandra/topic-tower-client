@@ -1,9 +1,14 @@
 import React from "react";
 import { FaCrown } from "react-icons/fa";
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import CheckoutForm from "./CheckoutForm";
+
+const stripePromise = loadStripe(import.meta.env.VITE_payment_key);
 
 const Membership = () => {
   return (
-    <div className=" flex items-center justify-center px-4 py-16">
+    <div className="flex items-center justify-center px-4 py-16">
       <div className="max-w-md w-full bg-gradient-to-r from-blue-100 to-green-100 p-8 rounded-2xl shadow-xl border space-y-6">
         <div className="text-center">
           <FaCrown className="text-yellow-500 text-5xl mx-auto mb-2" />
@@ -16,13 +21,12 @@ const Membership = () => {
         </div>
 
         <div className="text-center text-lg font-semibold text-gray-700">
-          💰 Only <span className="text-yellow-600 font-bold">N Taka</span> to
-          join!
+          💰 Only <span className="text-yellow-600 font-bold">$5</span> to join!
         </div>
 
-        <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition">
-          Proceed to Payment
-        </button>
+        <Elements stripe={stripePromise}>
+          <CheckoutForm />
+        </Elements>
 
         <div className="text-sm text-gray-500 text-center mt-4">
           You will be awarded the{" "}
