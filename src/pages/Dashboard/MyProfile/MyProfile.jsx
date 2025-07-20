@@ -4,6 +4,7 @@ import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { FaMedal } from "react-icons/fa";
 import Loading from "../../../components/Loading/Loading";
 import useUserPosts from "../../../hooks/useUserPosts";
+import { Link } from "react-router";
 
 const MyProfile = () => {
   const { user } = useAuth();
@@ -32,7 +33,7 @@ const MyProfile = () => {
         <img
           src={user.photoURL || "https://i.ibb.co/JmYQ6Gf/avatar.png"}
           alt="Profile"
-          className="w-24 h-24 rounded-full mx-auto border-4 border-green-600"
+          className="w-24 h-24 object-cover rounded-full mx-auto border-4 border-green-600"
         />
         <h2 className="text-xl font-semibold mt-4">
           {user.displayName || "No Name"}
@@ -40,7 +41,7 @@ const MyProfile = () => {
         <p className="text-gray-600">{user.email}</p>
 
         <div className="mt-4 flex items-center justify-center gap-2">
-          {dbUser.member ? (
+          {dbUser.role === "member" ? (
             <>
               <FaMedal className="text-yellow-500 text-2xl" />
               <span className="font-semibold text-yellow-600">Gold Member</span>
@@ -60,16 +61,18 @@ const MyProfile = () => {
         {isLoading ? (
           <p>Loading...</p>
         ) : recentPosts.length > 0 ? (
-          <ul className="space-y-3">
+          <div className="flex flex-col gap-5">
             {recentPosts.map((post) => (
-              <li key={post._id} className="border p-4 rounded-lg shadow">
-                <h4 className="font-bold text-lg">{post.title}</h4>
-                <p className="text-gray-600 text-sm">
-                  {post.description.slice(0, 100)}...
-                </p>
-              </li>
+              <Link key={post._id} to={`/post-details/${post._id}`}>
+                <div className="border p-4 rounded-lg shadow">
+                  <h4 className="font-bold text-lg">{post.title}</h4>
+                  <p className="text-gray-600 text-sm">
+                    {post.description.slice(0, 100)}...
+                  </p>
+                </div>
+              </Link>
             ))}
-          </ul>
+          </div>
         ) : (
           <p className="text-gray-500">No recent posts found.</p>
         )}

@@ -52,8 +52,7 @@ const CheckoutForm = () => {
     }
 
     if (paymentIntent.status === "succeeded") {
-      // Update user to member
-      await axiosSecure.patch(`/users/member/${user.email}`);
+      await axiosSecure.patch(`/users/role/${user.email}`);
       Swal.fire({
         icon: "success",
         title: "Payment Successful!",

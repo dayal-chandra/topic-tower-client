@@ -16,12 +16,22 @@ const tagOptions = [
   { value: "Node.js", label: "Node.js" },
   { value: "TypeScript", label: "TypeScript" },
   { value: "MongoDB", label: "MongoDB" },
+  { value: "MERN", label: "MERN" },
+  { value: "web_dev", label: "web_dev" },
 ];
 
 const AddPost = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
+  const { data: dbUser = {}, isLoading: userLoading } = useQuery({
+    queryKey: ["dbUser", user?.email],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/users/${user.email}`);
+      return res.data;
+    },
+    enabled: !!user?.email,
+  });
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -39,11 +49,13 @@ const AddPost = () => {
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error loading post count</p>;
 
-  if (data >= 5) {
+  if (!user || isLoading || userLoading) return <p>Loading...</p>;
+
+  if (data >= 5 && dbUser?.role !== "member") {
     return (
       <div className="max-w-3xl mx-auto p-6 bg-gradient-to-r from-blue-100 to-green-100 rounded shadow text-center">
         <p className="mb-4 text-lg text-black font-semibold">
-          You have reached the maximum of 5 posts.
+          You have reached the limit of 5 posts.
         </p>
         <Link
           to="/membership"

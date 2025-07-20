@@ -58,7 +58,7 @@ const MyPosts = () => {
                     to={`/post-details/${post._id}`}
                     className="bg-[#0fbc40] text-white px-3 py-1 rounded"
                   >
-                    Comment
+                    Comments
                   </Link>
                   <button
                     onClick={() =>
