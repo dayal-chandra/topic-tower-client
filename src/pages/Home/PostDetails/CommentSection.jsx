@@ -31,6 +31,9 @@ const CommentSection = ({ postId }) => {
       postId,
       userName: user.displayName,
       userImage: user.photoURL,
+      userEmail: user.email,
+      reported: false,
+      feedback: "",
       time: new Date().toISOString(),
     };
     mutation.mutate(comment);

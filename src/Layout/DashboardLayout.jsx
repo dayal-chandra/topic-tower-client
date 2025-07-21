@@ -65,45 +65,49 @@ const DashboardLayout = () => {
             <FaHome className="w-4 h-4" />
             Home
           </Link>
+          {(dbUser.role === "user" || dbUser.role === "member") && (
+            <>
+              <NavLink
+                to="/dashboard/my-profile"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaUser className="w-4 h-4" />
+                My Profile
+              </NavLink>
 
-          <NavLink
-            to="/dashboard/my-profile"
-            className={({ isActive }) =>
-              `flex items-center gap-2 ${
-                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
-              }`
-            }
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <FaUser className="w-4 h-4" />
-            My Profile
-          </NavLink>
+              <NavLink
+                to="/dashboard/add-post"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaPlusCircle className="w-4 h-4" />
+                Add Post
+              </NavLink>
 
-          <NavLink
-            to="/dashboard/add-post"
-            className={({ isActive }) =>
-              `flex items-center gap-2 ${
-                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
-              }`
-            }
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <FaPlusCircle className="w-4 h-4" />
-            Add Post
-          </NavLink>
+              <NavLink
+                to="/dashboard/my-posts"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 ${
+                    isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
+                  }`
+                }
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <FaFileAlt className="w-4 h-4" />
+                My Posts
+              </NavLink>
+            </>
+          )}
 
-          <NavLink
-            to="/dashboard/my-posts"
-            className={({ isActive }) =>
-              `flex items-center gap-2 ${
-                isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
-              }`
-            }
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <FaFileAlt className="w-4 h-4" />
-            My Posts
-          </NavLink>
           {dbUser?.role === "admin" && (
             <>
               <NavLink
