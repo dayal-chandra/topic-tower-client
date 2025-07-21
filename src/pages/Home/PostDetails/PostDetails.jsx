@@ -1,15 +1,18 @@
 import { useParams } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
-import { FaThumbsUp, FaThumbsDown } from "react-icons/fa";
+import { FaThumbsUp, FaThumbsDown, FaCommentDots } from "react-icons/fa";
 import { FacebookShareButton, WhatsappShareButton } from "react-share";
 import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import CommentSection from "./CommentSection";
 import Loading from "../../../components/Loading/Loading";
+import useAuth from "../../../hooks/useAuth";
 
 const PostDetails = () => {
   const { id } = useParams();
   const axiosSecure = useAxiosSecure();
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
   const shareUrl = `${window.location.origin}/post/${id}`;
 
   const { data: post, isLoading } = useQuery({
@@ -19,6 +22,32 @@ const PostDetails = () => {
       return res.data;
     },
   });
+
+  const { data: userVote } = useQuery({
+    queryKey: ["vote", id, user?.uid],
+    enabled: !!user?.uid,
+    queryFn: async () => {
+      const res = await axiosSecure.get(
+        `/posts/user-vote?postId=${id}&userId=${user.uid}`
+      );
+      return res.data;
+    },
+  });
+
+  const voteMutation = useMutation({
+    mutationFn: (type) =>
+      axiosSecure.patch("/posts/vote", {
+        postId: id,
+        userId: user.uid,
+        type,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["post", id]);
+      queryClient.invalidateQueries(["vote", id, user.uid]);
+    },
+  });
+
+  const { mutate, isPending } = voteMutation;
 
   if (isLoading) return <Loading></Loading>;
 
@@ -50,18 +79,28 @@ const PostDetails = () => {
         <p className="text-xs text-blue-500 mt-2">#{post.tag}</p>
 
         <div className="flex items-center gap-6 mt-6">
-          {/* Upvote Button */}
           <button
-            className="flex items-center gap-2 text-gray-600 font-medium hover:text-gray-400 transition duration-200"
+            disabled={isPending}
+            onClick={() => mutate("upvote")}
+            className={`flex items-center gap-2 font-medium transition duration-200 ${
+              userVote?.type === "upvote"
+                ? "text-green-600"
+                : "text-gray-600 hover:text-gray-400"
+            } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
             title="Upvote"
           >
             <FaThumbsUp className="text-xl" />
             {post.upVote}
           </button>
 
-          {/* Downvote Button */}
           <button
-            className="flex items-center gap-2 text-gray-600 font-medium hover:text-gray-400 transition duration-200"
+            disabled={isPending}
+            onClick={() => mutate("downvote")}
+            className={`flex items-center gap-2 font-medium transition duration-200 ${
+              userVote?.type === "downvote"
+                ? "text-red-600"
+                : "text-gray-600 hover:text-gray-400"
+            } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
             title="Downvote"
           >
             <FaThumbsDown className="text-xl" />

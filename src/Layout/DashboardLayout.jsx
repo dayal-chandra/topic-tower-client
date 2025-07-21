@@ -58,13 +58,13 @@ const DashboardLayout = () => {
         <h2 className="text-xl font-bold mt-6 mb-4">Dashboard</h2>
 
         <nav className="flex flex-col gap-2">
-          <NavLink
+          <Link
             to="/dashboard"
             className="flex items-center gap-2 text-gray-700 hover:text-[#0fbc40]"
           >
             <FaHome className="w-4 h-4" />
             Home
-          </NavLink>
+          </Link>
 
           <NavLink
             to="/dashboard/my-profile"

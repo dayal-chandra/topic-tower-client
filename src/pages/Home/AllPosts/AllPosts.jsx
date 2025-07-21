@@ -84,7 +84,7 @@ const AllPosts = () => {
                       </p>
                     </div>
                     <p className="flex items-center gap-1 text-sm hover:scale-105 transition cursor-pointer">
-                      <FaCommentDots /> {post.comments?.length || 0}
+                      <FaCommentDots /> {post.commentCount || 0}
                     </p>
                   </div>
                 </div>

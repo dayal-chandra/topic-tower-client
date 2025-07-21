@@ -61,7 +61,10 @@ const CommentSection = ({ postId }) => {
             key={comment._id}
             className="bg-base-200 p-3 rounded flex items-start gap-3"
           >
-            <img src={comment.userImage} className="w-8 h-8 rounded-full" />
+            <img
+              src={comment.userImage}
+              className="w-8 h-8 object-cover rounded-full"
+            />
             <div>
               <p className="font-bold">{comment.userName}</p>
               <p>{comment.text}</p>

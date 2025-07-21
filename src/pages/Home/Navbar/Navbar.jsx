@@ -1,6 +1,6 @@
 import { FaBars, FaBell, FaMoon } from "react-icons/fa";
 import useAuth from "../../../hooks/useAuth";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { MdOutlineWbSunny } from "react-icons/md";
 import LogoIcon from "../../../shared/LogoIcon/LogoIcon";
@@ -49,8 +49,8 @@ const Navbar = () => {
         <LogoIcon />
 
         <div className="hidden md:flex items-center gap-4">
-          <Link to="/">Home</Link>
-          <Link to="/membership">Membership</Link>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/membership">Membership</NavLink>
           <div className="relative">
             <FaBell className="text-xl" />
 
