@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 const Banner = ({ onSearch }) => {
   const [searchText, setSearchText] = useState("");

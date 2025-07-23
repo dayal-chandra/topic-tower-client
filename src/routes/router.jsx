@@ -10,13 +10,13 @@ import PrivateRoute from "../privateroute/PrivateRoute";
 import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
 import AddPost from "../pages/Dashboard/AddPost/AddPost";
 import MyPosts from "../pages/Dashboard/MyPosts/MyPosts";
-import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
 import MakeAnnouncement from "../pages/Dashboard/MakeAnnouncement/MakeAnnouncement";
 import PostDetails from "../pages/Home/PostDetails/PostDetails";
 import ManageUsers from "../pages/AdminDashboard/ManageUsers/ManageUsers";
 import PostComments from "../pages/Dashboard/MyPosts/PostComments";
 import ReportedActivities from "../pages/AdminDashboard/ManageUsers/ReportedActivities";
 import AdminProfile from "../pages/AdminDashboard/ManageUsers/AdminProfile";
+import Profile from "../Layout/Profile";
 
 export const router = createBrowserRouter([
   {
@@ -65,13 +65,9 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: DashboardHome,
-      },
-      {
-        path: "my-profile",
         element: (
           <PrivateRoute>
-            <MyProfile></MyProfile>
+            <Profile></Profile>
           </PrivateRoute>
         ),
       },
@@ -92,7 +88,7 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "admin-profile",
+        path: "dashboard",
         element: (
           <PrivateRoute>
             <AdminProfile></AdminProfile>

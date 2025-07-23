@@ -51,12 +51,12 @@ const TagSection = () => {
               key={idx}
               onClick={() => handleTagClick(tag)}
               className={`px-4 py-1 rounded-full text-sm transition ${
-                tag === selectedTag
+                tag.name === selectedTag
                   ? "bg-green-600 text-white"
                   : "bg-gray-300 text-blue-700 hover:bg-blue-200"
               }`}
             >
-              #{tag}
+              #{tag.name}
             </button>
           ))}
         </div>

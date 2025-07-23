@@ -4,14 +4,24 @@ import TagSection from "../TagSection/TagSection";
 import Announcement from "../Announcement/Announcement";
 import AllPosts from "../AllPosts/AllPosts";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
-import { FaCommentDots, FaThumbsDown, FaThumbsUp } from "react-icons/fa";
 import { Link } from "react-router";
+import Swal from "sweetalert2";
 
 const Home = () => {
   const [searchResults, setSearchResults] = useState([]);
   const axiosSecure = useAxiosSecure();
 
   const handleSearch = async (tag) => {
+    if (!tag.trim()) {
+      return Swal.fire({
+        position: "center",
+        icon: "error",
+        title: "Please enter a tag to search",
+        showConfirmButton: false,
+        timer: 1500,
+      });
+    }
+
     try {
       const res = await axiosSecure.get(`/search?tag=${tag}`);
       setSearchResults(res.data);

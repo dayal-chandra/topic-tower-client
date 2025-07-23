@@ -6,20 +6,6 @@ import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 
-const tagOptions = [
-  { value: "JavaScript", label: "JavaScript" },
-  { value: "React", label: "React" },
-  { value: "Firebase", label: "Firebase" },
-  { value: "CSS", label: "CSS" },
-  { value: "HTML", label: "HTML" },
-  { value: "Express", label: "Express" },
-  { value: "Node.js", label: "Node.js" },
-  { value: "TypeScript", label: "TypeScript" },
-  { value: "MongoDB", label: "MongoDB" },
-  { value: "MERN", label: "MERN" },
-  { value: "web_dev", label: "web_dev" },
-];
-
 const AddPost = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
@@ -32,6 +18,18 @@ const AddPost = () => {
     },
     enabled: !!user?.email,
   });
+
+  const { data: tags = [] } = useQuery({
+    queryKey: ["tags"],
+    queryFn: async () => {
+      const res = await axiosSecure.get("/tags");
+      return res.data;
+    },
+  });
+  const tagOptions = tags.map((tag) => ({
+    value: tag.name,
+    label: tag.name,
+  }));
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");

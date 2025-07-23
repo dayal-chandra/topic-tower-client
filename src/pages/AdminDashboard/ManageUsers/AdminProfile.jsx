@@ -2,6 +2,15 @@ import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AuthContext } from "../../../contexts/AuthContext";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import AddTag from "./AddTag";
 
 const AdminProfile = () => {
   const { user } = useContext(AuthContext);
@@ -14,6 +23,13 @@ const AdminProfile = () => {
       return res.data;
     },
   });
+  const data = [
+    { name: "Posts", value: stats.postCount },
+    { name: "Comments", value: stats.commentCount },
+    { name: "Users", value: stats.userCount },
+  ];
+
+  const COLORS = ["#8884d8", "#82ca9d", "#ffc658"];
 
   if (isLoading) return <p>Loading...</p>;
 
@@ -21,7 +37,10 @@ const AdminProfile = () => {
     <div className="p-4">
       <h2 className="text-2xl font-bold mb-4">Admin Profile</h2>
       <div className="flex items-center gap-4">
-        <img src={user.photoURL} className="w-20 h-20 rounded-full" />
+        <img
+          src={user.photoURL}
+          className="w-20 h-20 object-cover rounded-full"
+        />
         <div>
           <p className="text-lg font-semibold">{user.displayName}</p>
           <p>{user.email}</p>
@@ -37,6 +56,38 @@ const AdminProfile = () => {
           Users: {stats.userCount}
         </div>
       </div>
+
+      <h3 className="text-xl font-semibold mt-8 mb-4">
+        Site Activity Breakdown
+      </h3>
+      <div className="w-full h-[300px]">
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie
+              data={data}
+              cx="50%"
+              cy="50%"
+              labelLine={false}
+              label={({ name, percent }) =>
+                `${name}: ${(percent * 100).toFixed(0)}%`
+              }
+              outerRadius={100}
+              fill="#8884d8"
+              dataKey="value"
+            >
+              {data.map((entry, index) => (
+                <Cell
+                  key={`cell-${index}`}
+                  fill={COLORS[index % COLORS.length]}
+                />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend verticalAlign="bottom" height={36} />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+      <AddTag></AddTag>
     </div>
   );
 };

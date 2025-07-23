@@ -3,7 +3,6 @@ import { Outlet, NavLink, Link } from "react-router";
 import LogoIcon from "../shared/LogoIcon/LogoIcon";
 import { IoClose, IoMenu } from "react-icons/io5";
 import {
-  FaHome,
   FaUser,
   FaPlusCircle,
   FaFileAlt,
@@ -31,14 +30,12 @@ const DashboardLayout = () => {
     enabled: !!user?.email,
   });
 
-  if (userLoading) {
-    return <Loading></Loading>;
-  }
+  if (userLoading) return <Loading />;
 
   return (
-    <div className="min-h-screen  md:h-screen flex flex-col md:flex-row overflow-hidden">
+    <div className="min-h-screen md:h-screen flex flex-col md:flex-row overflow-hidden">
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between p-4 shadow  bg-gradient-to-r from-green-100 to-blue-100 text-black">
+      <div className="md:hidden flex items-center justify-between p-4 shadow bg-gradient-to-r from-green-100 to-blue-100 text-black">
         <LogoIcon />
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -50,7 +47,7 @@ const DashboardLayout = () => {
 
       {/* Sidebar */}
       <aside
-        className={` bg-gradient-to-r from-blue-100 to-green-100 text-black p-6 shadow-md w-64 transform transition-transform duration-300 
+        className={`bg-gradient-to-r from-blue-100 to-green-100 text-black p-6 shadow-md w-64 transform transition-transform duration-300 
         md:translate-x-0 md:static absolute z-50 h-full top-0 left-0 
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
@@ -58,17 +55,10 @@ const DashboardLayout = () => {
         <h2 className="text-xl font-bold mt-6 mb-4">Dashboard</h2>
 
         <nav className="flex flex-col gap-2">
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-2 text-gray-700 hover:text-[#0fbc40]"
-          >
-            <FaHome className="w-4 h-4" />
-            Home
-          </Link>
           {(dbUser.role === "user" || dbUser.role === "member") && (
             <>
               <NavLink
-                to="/dashboard/my-profile"
+                to="/dashboard"
                 className={({ isActive }) =>
                   `flex items-center gap-2 ${
                     isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
@@ -111,7 +101,7 @@ const DashboardLayout = () => {
           {dbUser?.role === "admin" && (
             <>
               <NavLink
-                to="/dashboard/admin-profile"
+                to="/dashboard"
                 className={({ isActive }) =>
                   `flex items-center gap-2 ${
                     isActive ? "text-[#0fbc40] font-semibold" : "text-gray-700"
