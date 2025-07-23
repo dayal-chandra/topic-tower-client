@@ -1,12 +1,25 @@
-# React + Vite
+# TopicTower - Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**TopicTower** is a full-featured forum web application that allows users to register, create posts, vote, comment, and interact with the community. This is the frontend built with **React**, styled using **Tailwind CSS**, and connected to Firebase for authentication and a RESTful API backend.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- User registration and login with Firebase
+- Browse and filter forum posts by tag
+- Post voting system (upvote/downvote)
+- Commenting on posts
+- Responsive UI with mobile-first design
+- Admin dashboard (user and content management)
+- Announcement and membership system
+- Share posts via social media (React Share)
 
-## Expanding the ESLint configuration
+## 🔧 Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- React Router
+- Tailwind CSS + DaisyUI
+- Firebase Authentication
+- React Query
+- Axios
+- React Share
+- Chart.js
