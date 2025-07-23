@@ -2,6 +2,10 @@
 
 **TopicTower** is a full-featured forum web application that allows users to register, create posts, vote, comment, and interact with the community. This is the frontend built with **React**, styled using **Tailwind CSS**, and connected to Firebase for authentication and a RESTful API backend.
 
+## 🌐 Live URL
+
+Frontend: [Visit Live Site](https://topit-tower.netlify.app/)
+
 ## 🚀 Features
 
 - User registration and login with Firebase
@@ -23,3 +27,16 @@
 - Axios
 - React Share
 - Chart.js
+
+## 📦 NPM Packages Used
+
+- `react`
+- `react-router`
+- `react-hook-form`
+- `axios`
+- `firebase`
+- `react-query`
+- `sweet-alert`
+- `react-icons`
+- `react-share`
+- `daisyui` & `tailwindcss`
